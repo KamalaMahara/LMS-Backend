@@ -22,12 +22,20 @@ export const register=async(req,res)=>{
 
        const hashedPassword= await bcrypt.hash(password,10); 
       
-       const newUser = new usermodel({
+       const newUser = await userModel.create({
         username,
         email,
         password:hashedPassword
        })
-       
+
+
+       // send token using  jwt
+        const token=jwt.sign({id:newUser._id},process.env.JWT_SECRET,{expiresIn:"1hr"})
+
+        res.status(201).json({
+          message:"user registered successfully",
+          token
+        })
       }
   catch(err){
    console.error("Error registering user:", err);
