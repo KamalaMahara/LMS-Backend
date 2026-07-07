@@ -6,7 +6,7 @@ connectDB();
 const app=express();
 app.use(express.json());
 
-app.use('/api/auth', AuthRouter);
+app.use('/', AuthRouter);
 
 
 app.get('/',(req,res)=>{

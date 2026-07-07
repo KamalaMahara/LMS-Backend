@@ -1,4 +1,6 @@
 import userModel from "../model/user.model.js"
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 export const register=async(req,res)=>{
   try{
@@ -29,13 +31,13 @@ export const register=async(req,res)=>{
        })
 
 
-       // send token using  jwt
-        const token=jwt.sign({id:newUser._id},process.env.JWT_SECRET,{expiresIn:"1hr"})
+      //  // send token using  jwt
+      //   const token=jwt.sign({id:newUser._id},process.env.JWT_SECRET,{expiresIn:"1hr"})
 
-        res.status(201).json({
-          message:"user registered successfully",
-          token
-        })
+      //   res.status(201).json({
+      //     message:"user registered successfully",
+      //     token
+      //   })
       }
   catch(err){
    console.error("Error registering user:", err);
