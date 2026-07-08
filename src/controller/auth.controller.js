@@ -31,6 +31,10 @@ export const register=async(req,res)=>{
        })
 
 
+        res.status(201).json({
+          message:"user registered sucessfully"
+        })
+
       //  // send token using  jwt
       //   const token=jwt.sign({id:newUser._id},process.env.JWT_SECRET,{expiresIn:"1hr"})
 
@@ -42,4 +46,39 @@ export const register=async(req,res)=>{
   catch(err){
    console.error("Error registering user:", err);
   }
+}
+export const login=async (req,res)=>{
+
+  const {email,password}=req.body;
+  try{
+    if(!email ||!password){
+      return res.status(400).json({
+        meassage:"all the fields are required"
+      })
+    }
+  }
+  catch(err){
+    console.error("error logging in user:",err);
+  }
+
+  //check email exist or not
+  const user =await userModel.findOne({email});
+
+  if(!user){
+    return res.status(400).json({
+      message:"user not found"
+    })
+  }
+
+  //check password 
+  if(!bcrypt.compare(password,user.password)){
+    return res.status(400).json({
+      message:"invalid password"
+    })
+  }
+  res.status(200).json({
+    message:"login sucessful"
+  })
+  //password is correct now generate token using jwt
+
 }

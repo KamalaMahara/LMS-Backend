@@ -4,6 +4,8 @@ const AuthRouter=Router();
 
 
 AuthRouter.post('/register', authController.register); 
+AuthRouter.post('/login', authController.login);
+
 
 export default AuthRouter;
 
