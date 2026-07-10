@@ -1,6 +1,7 @@
 import userModel from "../model/user.model.js"
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import generateToken from "../../services.js";
 
 export const register=async(req,res)=>{
   try{
@@ -76,9 +77,13 @@ export const login=async (req,res)=>{
       message:"invalid password"
     })
   }
-  res.status(200).json({
-    message:"login sucessful"
-  })
+  
   //password is correct now generate token using jwt
+  const token = generateToken(user._id);
+
+  res.status(200).json({
+    message:"login successful",
+    token
+  });
 
 }
